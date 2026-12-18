@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How Does a Computer Run Your Code? An Explorable</title>
+  <meta name="description" content="Follow one line of code all the way down: from letters, to tokens, to a tree, to bytecode, to the CPU, to logic gates." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f1424'/><text x='50' y='66' font-size='50' text-anchor='middle' fill='%237ef0a8' font-family='monospace'>&gt;_</text></svg>" />
+</head>
+<body>
+
+  <!-- ============ INTRO ============ -->
+  <header class="hero">
+    <p class="kicker">An explorable explanation</p>
+    <h1>How does a computer <span class="hl">run your code</span>?</h1>
+    <p class="lede">
+      A computer is a box of tiny switches. It doesn't understand English, or Python, or anything at all.
+      So what happens between pressing <b>Run</b> and seeing the answer? Let's follow
+      <b>your</b> code all the way down.
+    </p>
+
+    <div class="editor-card">
+      <div class="editor-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="file">my_program.tiny</span>
+        <button class="btn run" id="runBtn">▶ Run</button>
+      </div>
+      <!-- This is the program that every chapter below uses -->
+      <textarea id="code" spellcheck="false" aria-label="Your program">x = 2 + 3 * 4
+print(x - 1)</textarea>
+      <pre id="console" class="console" aria-live="polite">Press Run.</pre>
+    </div>
+    <p class="small">
+      This is <b>Tiny Python</b>, a mini language made for this page. It knows numbers, names,
+      <code>+ - *</code>, brackets, <code>=</code> and <code>print()</code>.
+      <b>Change the code at any time.</b> Every chapter below updates to show <em>your</em> program.
+      Try making a mistake too!
+    </p>
+
+    <div class="pipeline" id="pipeline">
+      <a href="#ch1" class="stage">Text<span>is bytes</span></a><b>→</b>
+      <a href="#ch2" class="stage">Tokens<span>words</span></a><b>→</b>
+      <a href="#ch3" class="stage">Tree<span>meaning</span></a><b>→</b>
+      <a href="#ch4" class="stage">Bytecode<span>steps</span></a><b>→</b>
+      <a href="#ch5" class="stage">CPU<span>runs it</span></a><b>→</b>
+      <a href="#ch6" class="stage">Gates<span>switches</span></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ CHAPTER 1: BYTES ============ -->
+    <section class="chapter" id="ch1">
+      <p class="chapter-num">Chapter 1 · Text is bytes</p>
+      <h2>To a computer, your code is just numbers</h2>
+      <p>
+        When you type, the computer doesn't store letters. It stores <b>numbers</b>, and every
+        number is stored as a row of on/off switches called <b>bits</b>. Eight bits make a
+        <b>byte</b>. First, try making a letter with switches:
+      </p>
+      <div class="widget">
+        <div class="bit-row" id="bitRow"></div>
+        <div class="bit-out">
+          <span>= <b id="byteNum" class="num">0</b> in decimal</span>
+          <span>= the character <b id="byteChar" class="char-big">?</b></span>
+        </div>
+        <p class="small">Click the switches. Each switch is worth double the one to its right: 1, 2, 4, 8… Try to make <b>65</b>, which is a capital <b>A</b>.</p>
+        <p id="bitComment" class="comment"></p>
+      </div>
+      <p>
+        There's an agreed code (called <b>ASCII</b>, now part of <b>Unicode</b>) that says which
+        number means which character. Here's <b>your program</b>, as the computer actually stores it:
+      </p>
+      <div class="widget">
+        <div class="bytes" id="bytes"></div>
+        <p class="small">Hover over (or tap) a character to see its number and bits. Even spaces and the "new line" are characters.</p>
+      </div>
+      <p>
+        So the computer only has a long list of numbers. It has no idea that <code>x</code> is a
+        variable or that <code>*</code> means "times". Turning those numbers into <em>meaning</em>
+        is the job of a program called an <b>interpreter</b> or <b>compiler</b>. It works in stages,
+        and we'll go through them one by one.
+      </p>
+    </section>
+
+    <!-- ============ CHAPTER 2: TOKENS ============ -->
+    <section class="chapter" id="ch2">
+      <p class="chapter-num">Chapter 2 · The tokenizer</p>
+      <h2>Step 1: chop the text into words</h2>
+      <p>
+        You don't read a sentence letter by letter. You see <em>words</em>. The first stage, the
+        <b>tokenizer</b> (or "lexer"), does the same for code. It scans the characters from left
+        to right and groups them into <b>tokens</b>: numbers, names, operators, brackets.
+      </p>
+      <div class="widget">
+        <pre class="scan" id="scanText"></pre>
+        <div class="tokens" id="tokens"></div>
+        <div class="btn-row">
+          <button class="btn" id="scanStep">Scan next token</button>
+          <button class="btn ghost" id="scanAll">Scan everything</button>
+          <button class="btn ghost" id="scanReset">Reset</button>
+        </div>
+        <p id="scanComment" class="comment"></p>
+        <div class="legend small">
+          <span class="tok NUMBER">number</span><span class="tok NAME">name</span><span class="tok KEYWORD">keyword</span>
+          <span class="tok OPERATOR">operator</span><span class="tok ASSIGN">assign</span><span class="tok BRACKET">bracket</span><span class="tok NEWLINE">new line</span>
+        </div>
+      </div>
+      <p>
+        Notice how spaces vanish: <code>x=2</code> and <code>x  =  2</code> make exactly the same tokens.
+        Also notice that <code>print</code> becomes a special <b>keyword</b>, while <code>x</code> is just a
+        <b>name</b>. Try typing a symbol Tiny Python doesn't know, like <code>$</code>. The tokenizer
+        is the first to complain.
+      </p>
+    </section>
+
+    <!-- ============ CHAPTER 3: TREE ============ -->
+    <section class="chapter" id="ch3">
+      <p class="chapter-num">Chapter 3 · The parser</p>
+      <h2>Step 2: work out what the words mean together</h2>
+      <p>
+        Here's a puzzle. What is <code>2 + 3 * 4</code>? If you go left to right you get 20, but the
+        right answer is 14, because <b>multiplication comes first</b>. Tokens alone don't tell you that.
+      </p>
+      <div class="widget predict" id="precQuiz">
+        <p><b>Quick check:</b> what does <code>2 + 3 * 4</code> equal?</p>
+        <div class="btn-row">
+          <button class="btn ghost" data-a="20">20</button>
+          <button class="btn ghost" data-a="14">14</button>
+          <button class="btn ghost" data-a="24">24</button>
+        </div>
+        <p id="precResult" class="comment"></p>
+      </div>
+      <p>
+        The <b>parser</b> reads the tokens and builds a <b>syntax tree</b>. Things lower in the tree
+        happen first, so <code>3 * 4</code> sits below the <code>+</code>. Here's the tree for your program:
+      </p>
+      <div class="widget">
+        <div class="tabs" id="lineTabs"></div>
+        <svg id="tree" class="tree" viewBox="0 0 700 340" aria-label="Syntax tree of your program"></svg>
+        <p id="treeComment" class="comment"></p>
+      </div>
+      <p>
+        <b>Try it:</b> change the top line to <code>x = (2 + 3) * 4</code> and watch the tree flip.
+        The brackets force the <code>+</code> to go lower, so it happens first.
+      </p>
+      <p>
+        The parser also catches <b>syntax errors</b>: code that's made of real words but doesn't make
+        sense, like <code>x = 2 +</code> or <code>print 5</code>. Try one, and watch the error appear
+        in the console at the top.
+      </p>
+    </section>
+
+    <!-- ============ CHAPTER 4: BYTECODE ============ -->
+    <section class="chapter" id="ch4">
+      <p class="chapter-num">Chapter 4 · The compiler</p>
+      <h2>Step 3: turn the tree into tiny steps</h2>
+      <p>
+        A CPU can't follow a tree. It can only do one simple step at a time, like "put this number
+        here" or "add these two". So the <b>compiler</b> walks through the tree from the bottom up and
+        writes out a list of tiny instructions called <b>bytecode</b>.
+      </p>
+      <div class="widget">
+        <div class="bc-head small"><span>#</span><span>instruction</span><span>what it means</span><span>as bytes (hex)</span><span>as bits</span></div>
+        <div id="bytecode" class="bytecode"></div>
+        <label class="check small"><input type="checkbox" id="showBits" /> Show the bits too</label>
+      </div>
+      <p>
+        These instructions use a <b>stack</b>, like a pile of plates. <code>PUSH</code> puts a number on
+        top, and <code>ADD</code> takes the top two off, adds them, and puts the answer back. The
+        instructions come out in the order the tree needs: both numbers first, then the operation.
+      </p>
+      <aside class="aside">
+        <b>This is how real Python works too.</b> When you run a <code>.py</code> file, CPython goes
+        through the same stages: tokenizer → parser → syntax tree → bytecode. You can see real Python
+        bytecode yourself with the built-in <code>dis</code> module:
+        <pre class="mini-code">import dis
+dis.dis("x = 2 + y")</pre>
+        You'll see instructions like <code>LOAD_NAME</code>, <code>BINARY_OP</code> and
+        <code>STORE_NAME</code>, the grown-up versions of the ones above.
+      </aside>
+      <div class="widget">
+        <p class="widget-title">Interpreter or compiler?</p>
+        <div class="tabs" id="langTabs">
+          <button class="tab selected" data-l="py">Python</button>
+          <button class="tab" data-l="c">C / C++ / Rust</button>
+          <button class="tab" data-l="js">JavaScript (in your browser)</button>
+        </div>
+        <div id="langFlow" class="lang-flow"></div>
+        <p id="langText" class="comment"></p>
+      </div>
+    </section>
+
+    <!-- ============ CHAPTER 5: CPU ============ -->
+    <section class="chapter" id="ch5">
+      <p class="chapter-num">Chapter 5 · The CPU</p>
+      <h2>Step 4: fetch, decode, execute… forever</h2>
+      <p>
+        Now the instructions get <b>run</b>. A processor does one thing over and over, very fast:
+      </p>
+      <ol class="cycle-list">
+        <li><b>Fetch</b>: read the next instruction from memory. A counter called the
+          <b>program counter</b> (PC) remembers where we are.</li>
+        <li><b>Decode</b>: work out what the instruction means.</li>
+        <li><b>Execute</b>: do it, then move the program counter on.</li>
+      </ol>
+      <p>Step through <b>your program</b> and watch it run:</p>
+      <div class="widget cpu" id="cpu">
+        <div class="cpu-grid">
+          <div class="panel">
+            <h4>Memory: program</h4>
+            <div id="cpuProgram" class="cpu-program"></div>
+          </div>
+          <div class="panel">
+            <h4>Phase</h4>
+            <div class="phases">
+              <span data-ph="fetch">FETCH</span><span data-ph="decode">DECODE</span><span data-ph="execute">EXECUTE</span>
+            </div>
+            <p id="cpuExplain" class="cpu-explain">Press Step to begin.</p>
+            <h4>Program counter</h4>
+            <div id="cpuPC" class="pc-num">0</div>
+          </div>
+          <div class="panel">
+            <h4>Stack</h4>
+            <div id="cpuStack" class="stack"></div>
+            <h4>Memory: variables</h4>
+            <div id="cpuVars" class="vars"></div>
+            <h4>Output</h4>
+            <pre id="cpuOut" class="cpu-out"></pre>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="cpuStep">Step</button>
+          <button class="btn" id="cpuRun">▶ Auto-run</button>
+          <button class="btn ghost" id="cpuReset">Reset</button>
+          <label class="speed small">Speed <input type="range" id="cpuSpeed" min="1" max="10" value="4" /></label>
+        </div>
+        <p class="small">Cycles so far: <b id="cpuCycles" class="num">0</b></p>
+      </div>
+      <p>
+        Try using a variable before it exists, like <code>print(y)</code>. The code is perfectly
+        good grammar, so the parser is happy. The problem only shows up <em>while running</em>.
+        That's the difference between a <b>syntax error</b> and a <b>runtime error</b>.
+      </p>
+      <p>
+        A real processor runs this same fetch-decode-execute cycle, just with more instructions and
+        billions of cycles per second. That's what "3&nbsp;GHz" on a laptop means: about three billion
+        clock ticks every second.
+      </p>
+    </section>
+
+    <!-- ============ CHAPTER 6: GATES ============ -->
+    <section class="chapter" id="ch6">
+      <p class="chapter-num">Chapter 6 · Logic gates</p>
+      <h2>Step 5: how do switches add?</h2>
+      <p>
+        We've reached the bottom. When the CPU executes <code>ADD</code>, there's no tiny person inside
+        doing sums. Instead, the addition is done by <b>logic gates</b>: tiny circuits made of
+        transistors (electric switches) that take on/off inputs and give an on/off output.
+        Click the inputs:
+      </p>
+      <div class="widget">
+        <div class="gates" id="gates"></div>
+      </div>
+      <p>
+        Here's the clever part. Adding two bits is just two gates. <b>XOR</b> gives the sum digit
+        (1+0 = 1, but 1+1 = 0, carry 1), and <b>AND</b> gives the carry. Add a couple more gates
+        to handle a carry coming in from the right, and you have a <b>full adder</b>. Chain eight
+        of them together, passing each carry to the left, and you can add two whole bytes.
+        This is the <b>ADD</b> from your program:
+      </p>
+      <div class="widget">
+        <div id="adder" class="adder"></div>
+        <p class="small">Click any bit in A or B to flip it. The carries ripple from right to left, just like when you add on paper.</p>
+        <p id="adderComment" class="comment"></p>
+      </div>
+      <p>
+        Everything your computer does, from games to video calls to AI, ends up as gates like
+        these flipping on and off. A modern CPU has <b>billions</b> of transistors.
+      </p>
+    </section>
+
+    <!-- ============ ANSWER ============ -->
+    <section class="chapter answer" id="answer">
+      <p class="chapter-num">The answer</p>
+      <h2>So, how does a computer run your code?</h2>
+      <p>It never really "understands" it. It translates your code, step by step, into something simpler:</p>
+      <div class="journey" id="journey"></div>
+      <p>
+        Each layer only has to understand the layer just below it. Programmers call this
+        <b>abstraction</b>, and it's why you can write <code>print(x)</code> without ever thinking
+        about transistors.
+      </p>
+      <p class="center"><a href="#code" class="btn">Go back up and write a new program ↑</a></p>
+    </section>
+
+    <section class="sources" id="sources">
+      <h3>Sources & further reading</h3>
+      <ol>
+        <li>CPython developers. <a href="https://github.com/python/cpython/blob/main/InternalDocs/compiler.md">Compiler design (CPython internal docs)</a>: tokenizer → parser → AST → bytecode.</li>
+        <li>Python documentation. <a href="https://docs.python.org/3/library/dis.html"><code>dis</code>: Disassembler for Python bytecode</a>.</li>
+        <li>Nystrom, R. <a href="https://craftinginterpreters.com/">Crafting Interpreters</a> (free online book on tokenizers, parsers and bytecode).</li>
+        <li><a href="https://en.wikipedia.org/wiki/Instruction_cycle">Instruction cycle (fetch–decode–execute)</a>, Wikipedia.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Adder_(electronics)">Adder (electronics)</a>: half and full adders from logic gates, Wikipedia.</li>
+        <li><a href="https://www.nand2tetris.org/">Nand2Tetris</a>: build a whole computer from logic gates.</li>
+        <li><a href="https://en.wikipedia.org/wiki/ASCII">ASCII</a>, Wikipedia.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    Made by Rajveer Sanghvi for the
+    <a href="https://explorables.hackclub.com/">Hack Club Explorables Challenge</a>.
+    Tiny Python, the tree drawings and the CPU are all made with plain JavaScript.
+  </footer>
+
+  <!-- lang.js first: every other file uses it -->
+  <script src="js/lang.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/bytes.js"></script>
+  <script src="js/tokens.js"></script>
+  <script src="js/tree.js"></script>
+  <script src="js/bytecode.js"></script>
+  <script src="js/cpu.js"></script>
+  <script src="js/gates.js"></script>
+</body>
+</html>

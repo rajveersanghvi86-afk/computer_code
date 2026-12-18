@@ -1,0 +1,224 @@
+/* ===========================================================
+   How Does a Computer Run Your Code? Styles
+   A dark "terminal" look. Colours are variables at the top.
+   =========================================================== */
+:root {
+  --bg: #0f1424;
+  --bg-2: #161d33;       /* widget panels */
+  --bg-3: #1f2843;       /* inner boxes */
+  --line: #2c3657;
+  --text: #e8ebf5;
+  --muted: #9aa3c2;
+  --green: #7ef0a8;      /* main accent: "terminal green" */
+  --amber: #ffc861;
+  --pink: #ff7aa8;
+  --blue: #7cb8ff;
+  --violet: #b79cff;
+  --radius: 14px;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--body); font-size: 18px; line-height: 1.65;
+  background-image: linear-gradient(rgba(126,240,168,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(126,240,168,0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+h1, h2, h3, h4 { font-family: var(--display); line-height: 1.12; margin: 0 0 0.5em; }
+h1 { font-size: clamp(2.4rem, 6.5vw, 4.2rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); }
+h4 { font-size: 0.8rem; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 10px 0 6px; }
+.hl { color: var(--green); }
+a { color: var(--green); }
+b { font-weight: 600; color: #fff; }
+code { font-family: var(--mono); font-size: 0.88em; background: var(--bg-3); color: var(--amber); padding: 1px 6px; border-radius: 6px; }
+
+.hero, .chapter, .sources, footer { max-width: 820px; margin: 0 auto; padding: 0 22px; }
+.hero { padding-top: 60px; }
+.lede { font-size: 1.12rem; color: var(--muted); }
+.kicker, .chapter-num { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green); margin: 0 0 10px; }
+.chapter { padding-top: 60px; margin-top: 40px; border-top: 1px dashed var(--line); }
+.small { font-size: 0.86rem; color: var(--muted); }
+.center { text-align: center; }
+
+/* ---------- Editor ---------- */
+.editor-card { background: #0a0e1a; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin: 26px 0 10px; box-shadow: 0 20px 50px -25px rgba(0,0,0,0.8); }
+.editor-bar { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--bg-3); }
+.dots i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; background: var(--pink); }
+.dots i:nth-child(2) { background: var(--amber); }
+.dots i:nth-child(3) { background: var(--green); }
+.file { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); flex: 1; }
+textarea#code {
+  display: block; width: 100%; min-height: 130px; resize: vertical;
+  background: transparent; color: var(--text); border: none; outline: none;
+  font-family: var(--mono); font-size: 1.1rem; line-height: 1.6; padding: 14px 16px;
+}
+.console { margin: 0; padding: 12px 16px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 0.95rem; color: var(--green); white-space: pre-wrap; min-height: 3em; }
+.console.err { color: var(--pink); }
+
+.pipeline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 26px 0 0; }
+.pipeline b { color: var(--muted); }
+.stage { text-decoration: none; color: var(--text); background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; font-family: var(--display); font-weight: 700; display: flex; flex-direction: column; line-height: 1.2; }
+.stage span { font-family: var(--mono); font-weight: 400; font-size: 0.7rem; color: var(--muted); }
+.stage:hover { border-color: var(--green); }
+.stage.bad { border-color: var(--pink); }
+
+/* ---------- Widgets & buttons ---------- */
+.widget { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin: 22px 0; }
+.widget-title { font-weight: 600; margin-top: 0; }
+.comment { min-height: 1.5em; font-style: italic; margin: 8px 0 0; color: var(--text); }
+.btn {
+  font-family: var(--body); font-size: 0.95rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block;
+  background: var(--green); color: #0a0e1a; border: 2px solid var(--green); border-radius: 10px; padding: 7px 14px;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.1); }
+.btn:disabled { opacity: 0.35; cursor: default; }
+.btn.ghost { background: transparent; color: var(--green); }
+.btn.right { background: var(--green); color: #0a0e1a; opacity: 1; }
+.btn.wrong { background: transparent; border-color: var(--pink); color: var(--pink); opacity: 1; }
+.btn.run { padding: 4px 14px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+.num { font-family: var(--mono); color: var(--amber); }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.tab { font-family: var(--mono); font-size: 0.82rem; cursor: pointer; background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; }
+.tab.selected { background: var(--green); color: #0a0e1a; border-color: var(--green); }
+.check { display: flex; gap: 8px; align-items: center; margin-top: 10px; cursor: pointer; }
+input[type="range"] { accent-color: var(--green); }
+
+/* ---------- Chapter 1: bits & bytes ---------- */
+.bit-row { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.bit { width: 58px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; background: none; border: none; color: var(--muted); font-family: var(--mono); font-size: 0.75rem; }
+.bit .sw { width: 46px; height: 70px; border-radius: 10px; background: var(--bg-3); border: 2px solid var(--line); display: grid; place-items: center; font-size: 1.4rem; color: var(--muted); transition: all 0.15s; }
+.bit.on .sw { background: var(--green); border-color: var(--green); color: #0a0e1a; box-shadow: 0 0 18px rgba(126,240,168,0.5); }
+.bit-out { display: flex; justify-content: center; gap: 26px; flex-wrap: wrap; margin-top: 14px; font-size: 1.1rem; }
+.char-big { font-family: var(--mono); font-size: 1.6rem; color: var(--amber); }
+.bytes { display: flex; flex-wrap: wrap; gap: 4px; }
+.byte { font-family: var(--mono); background: var(--bg-3); border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; min-width: 44px; text-align: center; cursor: default; line-height: 1.25; }
+.byte .c { display: block; font-size: 1.05rem; color: var(--amber); }
+.byte .n { display: block; font-size: 0.72rem; color: var(--muted); }
+.byte .b { display: none; font-size: 0.62rem; color: var(--green); }
+.byte:hover, .byte.active { border-color: var(--green); }
+.byte:hover .b, .byte.active .b { display: block; }
+.byte.nl { flex-basis: 100%; height: 0; padding: 0; border: none; min-width: 0; }
+
+/* ---------- Chapter 2: tokens ---------- */
+.scan { font-family: var(--mono); font-size: 1.15rem; background: #0a0e1a; border-radius: 10px; padding: 12px 14px; margin: 0 0 12px; white-space: pre-wrap; overflow-x: auto; }
+.scan .done { color: #4b557a; }
+.scan .cur { background: var(--amber); color: #0a0e1a; border-radius: 3px; }
+.tokens { display: flex; flex-wrap: wrap; gap: 6px; min-height: 40px; }
+.tok { font-family: var(--mono); font-size: 0.9rem; border-radius: 8px; padding: 3px 9px; border: 1px solid; animation: pop 0.25s ease-out; display: inline-flex; flex-direction: column; align-items: center; line-height: 1.2; }
+.tok small { font-size: 0.6rem; opacity: 0.75; }
+@keyframes pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.tok.NUMBER { color: var(--amber); border-color: var(--amber); }
+.tok.NAME { color: var(--blue); border-color: var(--blue); }
+.tok.KEYWORD { color: var(--violet); border-color: var(--violet); }
+.tok.OPERATOR { color: var(--pink); border-color: var(--pink); }
+.tok.ASSIGN { color: var(--green); border-color: var(--green); }
+.tok.BRACKET { color: #d6dcf0; border-color: #6b7598; }
+.tok.NEWLINE { color: var(--muted); border-color: var(--line); border-style: dashed; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.legend .tok { animation: none; padding: 1px 8px; }
+
+/* ---------- Chapter 3: tree ---------- */
+.tree { width: 100%; height: auto; background: #0a0e1a; border-radius: 10px; }
+.tree .edge { stroke: var(--line); stroke-width: 2.5; }
+.tree .node-c { stroke-width: 2.5; }
+.tree .node-t { font-family: var(--mono); font-size: 17px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+.tree .val-t { font-family: var(--mono); font-size: 12px; fill: var(--muted); text-anchor: middle; }
+
+/* ---------- Chapter 4: bytecode ---------- */
+.bc-head, .bc-row { display: grid; grid-template-columns: 34px 1.2fr 2fr 1fr; gap: 10px; align-items: center; }
+.bc-head span:nth-child(5), .bc-row span:nth-child(5) { display: none; }
+.bits-on .bc-head, .bits-on .bc-row { grid-template-columns: 34px 1.1fr 1.7fr 0.9fr 1.6fr; }
+.bits-on .bc-head span:nth-child(5), .bits-on .bc-row span:nth-child(5) { display: block; }
+.bc-head { padding: 0 8px 6px; border-bottom: 1px solid var(--line); }
+.bc-row { font-family: var(--mono); font-size: 0.88rem; padding: 6px 8px; border-radius: 8px; }
+.bc-row:nth-child(odd) { background: rgba(255,255,255,0.02); }
+.bc-row .op { color: var(--green); font-weight: 600; }
+.bc-row .arg { color: var(--amber); }
+.bc-row .mean { font-family: var(--body); color: var(--muted); font-size: 0.85rem; }
+.bc-row .hex { color: var(--blue); }
+.bc-row .bin { color: var(--violet); font-size: 0.75rem; }
+.bc-row .line-tag { color: var(--muted); }
+.aside { border-left: 3px solid var(--green); background: rgba(126,240,168,0.06); padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 20px 0; }
+.mini-code { font-family: var(--mono); background: #0a0e1a; padding: 10px 12px; border-radius: 8px; color: var(--amber); }
+.lang-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lang-flow .box { background: var(--bg-3); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-family: var(--mono); font-size: 0.85rem; }
+.lang-flow .box.when { border-color: var(--amber); color: var(--amber); }
+.lang-flow .arr { color: var(--muted); }
+
+/* ---------- Chapter 5: CPU ---------- */
+.cycle-list li { margin-bottom: 6px; }
+.cpu-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 12px; }
+.panel { background: #0a0e1a; border-radius: 10px; padding: 10px 12px; min-width: 0; }
+.panel h4:first-child { margin-top: 0; }
+.cpu-program { font-family: var(--mono); font-size: 0.85rem; max-height: 330px; overflow-y: auto; }
+.cpu-ins { padding: 3px 8px; border-radius: 6px; display: flex; gap: 8px; border: 1px solid transparent; }
+.cpu-ins .addr { color: #4b557a; width: 22px; }
+.cpu-ins.pc { border-color: var(--amber); background: rgba(255,200,97,0.12); }
+.cpu-ins.pc .addr::before { content: "▶"; color: var(--amber); margin-left: -12px; margin-right: 2px; }
+.phases { display: flex; gap: 4px; }
+.phases span { flex: 1; text-align: center; font-family: var(--mono); font-size: 0.7rem; padding: 6px 2px; border-radius: 6px; background: var(--bg-3); color: var(--muted); }
+.phases span.on { background: var(--amber); color: #0a0e1a; font-weight: 600; }
+.cpu-explain { font-size: 0.9rem; min-height: 5.5em; margin: 10px 0; }
+.pc-num { font-family: var(--mono); font-size: 2rem; color: var(--amber); }
+.stack { display: flex; flex-direction: column-reverse; gap: 4px; min-height: 120px; justify-content: flex-start; border-bottom: 3px solid var(--line); padding-bottom: 4px; }
+.plate { font-family: var(--mono); text-align: center; background: var(--blue); color: #0a0e1a; border-radius: 6px; padding: 3px; font-weight: 600; animation: pop 0.2s ease-out; }
+.vars { display: flex; flex-wrap: wrap; gap: 6px; min-height: 34px; }
+.var { font-family: var(--mono); font-size: 0.85rem; background: var(--bg-3); border: 1px solid var(--violet); border-radius: 6px; padding: 2px 8px; }
+.var b { color: var(--violet); }
+.cpu-out { font-family: var(--mono); color: var(--green); margin: 0; min-height: 2em; white-space: pre-wrap; }
+.cpu-out .err { color: var(--pink); }
+.speed { display: flex; align-items: center; gap: 6px; }
+
+/* ---------- Chapter 6: gates & adder ---------- */
+.gates { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.gate { background: #0a0e1a; border-radius: 10px; padding: 10px; text-align: center; }
+.gate svg { width: 100%; height: auto; }
+.gate .name { font-family: var(--display); font-weight: 700; }
+.gate .rule { font-size: 0.78rem; color: var(--muted); }
+.wire { stroke: #4b557a; stroke-width: 3; fill: none; }
+.wire.on { stroke: var(--green); }
+.gate-body { fill: var(--bg-3); stroke: #6b7598; stroke-width: 2; }
+.in-btn { cursor: pointer; }
+.in-btn circle { fill: var(--bg-3); stroke: #6b7598; stroke-width: 2; }
+.in-btn.on circle, .out-dot.on { fill: var(--green); stroke: var(--green); }
+.out-dot { fill: var(--bg-3); stroke: #6b7598; stroke-width: 2; }
+.io-t { font-family: var(--mono); font-size: 13px; fill: #0a0e1a; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.io-t.off { fill: var(--muted); }
+
+.adder { overflow-x: auto; }
+.add-grid { display: grid; grid-template-columns: 70px repeat(8, 1fr) 70px; gap: 4px; align-items: center; min-width: 560px; font-family: var(--mono); }
+.add-grid .lbl { font-size: 0.75rem; color: var(--muted); }
+.add-grid .dec { font-size: 1rem; color: var(--amber); text-align: right; }
+.abit { height: 38px; border-radius: 8px; background: var(--bg-3); border: 1px solid var(--line); display: grid; place-items: center; font-weight: 600; color: var(--muted); }
+button.abit { cursor: pointer; font-family: var(--mono); font-size: 1rem; }
+.abit.on { background: var(--green); color: #0a0e1a; border-color: var(--green); }
+.abit.carry { height: 22px; font-size: 0.7rem; background: transparent; border-style: dashed; }
+.abit.carry.on { background: rgba(255,200,97,0.25); color: var(--amber); border-color: var(--amber); }
+.abit.sum.on { background: var(--amber); border-color: var(--amber); }
+.add-grid .rule { grid-column: 1 / -1; height: 2px; background: var(--line); }
+
+/* ---------- Answer ---------- */
+.journey { display: flex; flex-direction: column; gap: 6px; margin: 16px 0; }
+.jstep { display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: center; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; }
+.jstep .jn { font-family: var(--display); font-weight: 700; color: var(--green); }
+.jstep pre { margin: 0; font-family: var(--mono); font-size: 0.8rem; white-space: pre-wrap; word-break: break-all; color: var(--text); }
+.sources { padding-top: 40px; font-size: 0.85rem; color: var(--muted); }
+footer { padding: 30px 22px 60px; text-align: center; font-size: 0.85rem; color: var(--muted); }
+
+/* ---------- Phones ---------- */
+@media (max-width: 700px) {
+  body { font-size: 16.5px; }
+  .cpu-grid { grid-template-columns: 1fr; }
+  .bit { width: 36px; }
+  .bit .sw { width: 32px; height: 50px; font-size: 1rem; }
+  .bc-head, .bc-row, .bits-on .bc-head, .bits-on .bc-row { grid-template-columns: 26px 1fr 1fr; }
+  .bc-head span:nth-child(3), .bc-row span:nth-child(3) { display: none; }
+  .bits-on .bc-head span:nth-child(5), .bits-on .bc-row span:nth-child(5) { display: none; }
+  .jstep { grid-template-columns: 1fr; gap: 4px; }
+}
